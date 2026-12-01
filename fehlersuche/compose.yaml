@@ -1,0 +1,41 @@
+# M347 Block 7, Arbeitsblatt M347-7-Fehlersuche
+# Diese Datei enthält absichtlich Fehler. Finde und behebe sie.
+# Vorher: cp .env.example .env und Passwort setzen
+# Start (in diesem Ordner): docker compose up -d --build
+
+services:
+  frontend:
+    build: ../frontend
+    ports:
+      - "${FRONTEND_PORT:-8080}:8080"
+    networks:
+      - frontend
+
+  api:
+    build: ../api
+    environment:
+      APP_VERSION: "2.0.0"
+      ConnectionStrings__Todo: "Host=database;Database=todo;Username=todo;Password=${DB_PASSWORD:?DB_PASSWORD fehlt, siehe .env.example}"
+    networks:
+      - frontend
+      - backend
+    depends_on:
+      - db
+
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: todo
+      POSTGRES_USER: todo
+      POSTGRES_PASSWORD: ${DB_PASSWORT}
+     volumes:
+      - db-data:/var/lib/postgres/data
+    networks:
+      - backend
+
+volumes:
+  db-data:
+
+networks:
+  frontend:
+  backend:
