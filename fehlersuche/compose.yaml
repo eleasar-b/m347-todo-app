@@ -1,8 +1,3 @@
-# M347 Block 7, Arbeitsblatt M347-7-Fehlersuche
-# Diese Datei enthält absichtlich Fehler. Finde und behebe sie.
-# Vorher: cp .env.example .env und Passwort setzen
-# Start (in diesem Ordner): docker compose up -d --build
-
 services:
   frontend:
     build: ../frontend
